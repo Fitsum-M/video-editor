@@ -1,0 +1,1481 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CineFlux Store — Video Editing Packs & Assets (Ethiopia)</title>
+  <link href="./styles.css" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+Ethiopic:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-void: #070908;
+      --bg-surface: #0D100F;
+      --bg-elevated: #141816;
+      --accent-lime: #9EE814;
+      --accent-lime-bright: #A6F016;
+      --accent-amber: #F59E0B;
+      --text-primary: #FFFFFF;
+      --text-muted: #A0A8A3;
+    }
+
+    body {
+      background-color: var(--bg-void);
+      color: var(--text-primary);
+      font-family: 'Inter', 'Noto Sans Ethiopic', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Subtle studio grid & radial glow */
+    .studio-grid {
+      background-image:
+        radial-gradient(circle at 80% 18%, rgba(158, 232, 20, 0.14), transparent 42%),
+        radial-gradient(circle at 18% 75%, rgba(245, 158, 11, 0.08), transparent 38%),
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+    }
+
+    .lime-btn {
+      background: linear-gradient(135deg, #A6F016 0%, #86CC08 100%);
+      color: #070908;
+      box-shadow: 0 0 24px rgba(158, 232, 20, 0.28);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+    }
+
+    .lime-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 0 32px rgba(166, 240, 22, 0.45);
+      filter: brightness(1.04);
+    }
+
+    .lime-btn:active {
+      transform: translateY(0);
+    }
+
+    .card-surface {
+      background: linear-gradient(180deg, #131715 0%, #0D100F 100%);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card-surface:hover {
+      transform: translateY(-3px);
+      border-color: rgba(158, 232, 20, 0.42);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(158, 232, 20, 0.12);
+    }
+
+    @keyframes pulseBar {
+      0%, 100% { transform: scaleY(0.45); opacity: 0.65; }
+      50% { transform: scaleY(1); opacity: 1; }
+    }
+
+    .audio-bar {
+      transform-origin: bottom;
+      animation: pulseBar 0.9s ease-in-out infinite;
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #070908;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #232926;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #9EE814;
+    }
+  </style>
+</head>
+<body class="bg-void text-white antialiased selection:bg-lime selection:text-void">
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-40 border-b border-white/10 bg-void/90 backdrop-blur-xl">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="flex h-16 items-center justify-between gap-3">
+        <!-- Brand Badge -->
+        <a href="#" class="flex items-center gap-2.5 shrink-0 group">
+          <div class="relative flex h-10 w-10 items-center justify-center rounded-xl bg-elevated border border-lime/50 shadow-[0_0_16px_rgba(158,232,20,0.22)] group-hover:border-lime-bright transition">
+            <span class="font-extrabold text-sm tracking-tight text-lime-bright">Pr</span>
+            <span class="absolute -bottom-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-lime text-void text-[9px] font-black shadow">▶</span>
+          </div>
+          <div class="leading-none">
+            <div class="flex items-center gap-1.5">
+              <span class="text-lg font-black tracking-tight text-white">Cine<span class="text-lime-bright">Flux</span></span>
+              <span class="hidden sm:inline-block rounded-md bg-lime/15 border border-lime/30 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-lime-bright">Store ET</span>
+            </div>
+            <p class="text-[11px] text-mutedText font-ethiopic mt-0.5">የኢዲት ፋይሎች መደብር</p>
+          </div>
+        </a>
+
+        <!-- Category Filter Tabs (Desktop & Tablet) -->
+        <nav id="categoryNav" aria-label="Pack Categories" class="hidden lg:flex items-center gap-1 rounded-2xl bg-surface p-1 border border-white/10">
+          <!-- Populated dynamically via JS -->
+        </nav>
+
+        <!-- Bag / Order Trigger -->
+        <div class="flex items-center gap-2.5">
+          <button
+            id="openBagBtn"
+            type="button"
+            class="relative inline-flex items-center gap-2.5 rounded-xl bg-elevated hover:bg-[#1b211e] border border-white/15 hover:border-lime/50 px-3.5 py-2 text-sm font-semibold text-white transition cursor-pointer"
+          >
+            <svg class="w-4 h-4 text-lime-bright" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+            </svg>
+            <span class="hidden sm:inline">Bag</span>
+            <span id="bagCountBadge" class="inline-flex h-5 min-w-[20px] items-center justify-center rounded-full bg-lime text-void text-xs font-extrabold px-1.5">0</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile & Tablet Category Strip -->
+      <div class="lg:hidden pb-3 pt-1 overflow-x-auto">
+        <div id="mobileCategoryNav" class="flex items-center gap-1.5 w-max">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="studio-grid relative border-b border-white/10 py-10 sm:py-14 lg:py-16">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+        <!-- Hero Left Copy -->
+        <div class="lg:col-span-7 space-y-5">
+          <div class="inline-flex flex-wrap items-center gap-2 rounded-full bg-elevated border border-lime/35 px-3.5 py-1.5 text-xs font-semibold text-lime-bright">
+            <span class="h-2 w-2 rounded-full bg-lime-bright animate-pulse"></span>
+            <span>Built for Ethiopian Video Editors • ዋጋ በብር (ETB)</span>
+          </div>
+
+          <h1 class="text-3xl sm:text-5xl font-black tracking-tight leading-[1.08] text-white">
+            Edit Faster. <span class="text-lime-bright">Ship Stories</span> That Pop.
+          </h1>
+
+          <p class="font-ethiopic text-base sm:text-lg font-semibold text-lime-bright/95">
+            ፕሪሚየም የቪዲዮ ኢዲቲንግ ፓኮች፣ ትራንዚሽኖች፣ ኤስ.ኤፍ.ኤክስ (SFX) እና ፕሮጀክት ፋይሎች በቀላሉ በቴሌብር ወይም በባንክ ይግዙ።
+          </p>
+
+          <p class="max-w-2xl text-sm sm:text-base text-mutedText leading-relaxed">
+            Ready-to-drop Premiere Pro presets, After Effects motion templates, CapCut packs, smooth audio/video transitions, and studio sound effects packaged in clean ZIP bundles for creators across Ethiopia.
+          </p>
+
+          <!-- CTA Buttons -->
+          <div class="flex flex-wrap items-center gap-3.5 pt-1">
+            <a
+              href="#catalogSection"
+              class="lime-btn inline-flex items-center gap-2 rounded-xl px-6 py-3.5 text-sm font-extrabold uppercase tracking-wide"
+            >
+              <span>Browse Packs</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </a>
+
+            <button
+              id="freeStarterCtaBtn"
+              type="button"
+              class="inline-flex items-center gap-2 rounded-xl bg-elevated hover:bg-[#1c221f] border border-lime/45 px-5 py-3.5 text-sm font-bold text-lime-bright transition cursor-pointer"
+            >
+              <svg class="w-4 h-4 text-amberSun" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12 2L14.8 8.5L22 9.3L16.5 14L18.2 21L12 17.3L5.8 21L7.5 14L2 9.3L9.2 8.5L12 2Z" />
+              </svg>
+              <span>Free Starter Pack (0 ETB)</span>
+            </button>
+          </div>
+
+          <!-- Trust / Payment Strip -->
+          <div class="flex flex-wrap items-center gap-x-5 gap-y-2 pt-2 text-xs text-mutedText">
+            <span class="flex items-center gap-1.5">
+              <span class="h-1.5 w-1.5 rounded-full bg-lime-bright"></span>
+              Telebirr &amp; CBE Birr Ready
+            </span>
+            <span class="flex items-center gap-1.5">
+              <span class="h-1.5 w-1.5 rounded-full bg-amberSun"></span>
+              Instant ZIP Unlock
+            </span>
+            <span class="flex items-center gap-1.5">
+              <span class="h-1.5 w-1.5 rounded-full bg-lime-bright"></span>
+              Pr • Ae • CapCut • WAV/SFX
+            </span>
+          </div>
+        </div>
+
+        <!-- Hero Right Visual Studio & Timeline Card -->
+        <div class="lg:col-span-5">
+          <div class="rounded-2xl bg-surface border border-white/10 p-4 sm:p-5 shadow-[0_24px_60px_rgba(0,0,0,0.75)]">
+            <div class="flex items-center justify-between border-b border-white/10 pb-3 mb-4">
+              <div class="flex items-center gap-2">
+                <span class="inline-flex items-center rounded-md bg-lime text-void px-2 py-0.5 text-[11px] font-black">DAY 18</span>
+                <span class="text-xs font-bold tracking-wide text-white uppercase">CineFlux Timeline</span>
+              </div>
+              <span class="rounded-full bg-amberSun/15 border border-amberSun/40 px-2.5 py-0.5 text-[11px] font-bold text-amberSun">
+                4K • 60FPS Ready
+              </span>
+            </div>
+
+            <!-- Simulated Monitor Preview with Amber Sun Highlight -->
+            <div class="relative overflow-hidden rounded-xl bg-[#090c0b] border border-white/10 p-4 mb-4">
+              <div class="flex items-center justify-between text-[11px] text-mutedText mb-3">
+                <span>PROGRAM MONITOR</span>
+                <span class="text-lime-bright font-semibold">FADE IN / OUT + SFX</span>
+              </div>
+              <div class="relative h-28 rounded-lg bg-gradient-to-tr from-[#0d1310] via-[#151d18] to-[#1d190e] border border-white/10 flex items-center justify-between px-5 overflow-hidden">
+                <!-- Ambient Amber Sun Circle -->
+                <div class="h-14 w-14 rounded-full bg-gradient-to-br from-amberSun to-orange-500 shadow-[0_0_28px_rgba(245,158,11,0.5)] shrink-0"></div>
+                <div class="text-right z-10">
+                  <div class="text-xs font-extrabold uppercase tracking-wider text-lime-bright">Smooth Audio Transitions</div>
+                  <div class="text-[11px] text-white/80 mt-0.5">Bezier Curves • Zero Clipping</div>
+                  <div class="mt-2 inline-flex items-center gap-1 rounded bg-lime/20 border border-lime/40 px-2 py-0.5 text-[10px] font-bold text-lime-bright">
+                    <span>▶</span> Preview Ready
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Simulated Multi-Track Timeline -->
+            <div class="space-y-2 rounded-xl bg-void/90 border border-white/10 p-3">
+              <div class="flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-mutedText">
+                <span>V2 • Motion &amp; LUTs</span>
+                <span class="text-lime-bright">00:04:18:12</span>
+              </div>
+              <div class="grid grid-cols-12 gap-1.5">
+                <div class="col-span-4 rounded bg-lime/20 border border-lime/50 px-2 py-1.5 text-[10px] font-bold text-lime-bright truncate">
+                  Fade_In_Smooth
+                </div>
+                <div class="col-span-5 rounded bg-amberSun/20 border border-amberSun/50 px-2 py-1.5 text-[10px] font-bold text-amberSun truncate">
+                  Golden_Hour_LUT
+                </div>
+                <div class="col-span-3 rounded bg-white/10 border border-white/15 px-2 py-1.5 text-[10px] font-bold text-white truncate">
+                  Whoosh
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-mutedText pt-1">
+                <span>A1 • Studio SFX Bed</span>
+                <span>24-Bit WAV</span>
+              </div>
+              <div class="rounded bg-elevated border border-lime/30 px-2.5 py-2 flex items-center justify-between gap-2">
+                <span class="text-[10px] font-semibold text-white truncate">Riser_Impact_FadeOut.wav</span>
+                <div class="flex items-end gap-0.5 h-4 shrink-0">
+                  <span class="audio-bar w-1 h-full bg-lime-bright rounded-full" style="animation-delay: 0s;"></span>
+                  <span class="audio-bar w-1 h-full bg-lime-bright rounded-full" style="animation-delay: 0.15s;"></span>
+                  <span class="audio-bar w-1 h-full bg-amberSun rounded-full" style="animation-delay: 0.3s;"></span>
+                  <span class="audio-bar w-1 h-full bg-lime-bright rounded-full" style="animation-delay: 0.45s;"></span>
+                  <span class="audio-bar w-1 h-full bg-lime-bright rounded-full" style="animation-delay: 0.2s;"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Catalog & Search Section -->
+  <main id="catalogSection" class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
+    <!-- Section Heading & Search/Software Filter Bar -->
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="h-2.5 w-2.5 rounded-sm bg-lime-bright"></span>
+          <h2 class="text-2xl sm:text-3xl font-black tracking-tight text-white">Editing Packs &amp; Assets</h2>
+        </div>
+        <p class="font-ethiopic text-sm text-mutedText mt-1">
+          ለቪዲዮ ኢዲተሮች የተዘጋጁ ዝግጁ ፋይሎች — ናሙና ይመልከቱ ወይም በቅናሽ ይግዙ
+        </p>
+      </div>
+
+      <!-- Search + Software Filter -->
+      <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 w-full md:w-auto">
+        <div class="relative flex-1 sm:w-64">
+          <svg class="w-4 h-4 text-mutedText absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z" />
+          </svg>
+          <input
+            id="searchInput"
+            type="text"
+            placeholder="Search presets, SFX, LUTs..."
+            class="w-full rounded-xl bg-surface border border-white/15 focus:border-lime-bright focus:outline-none pl-9 pr-3.5 py-2.5 text-sm text-white placeholder:text-mutedText"
+          />
+        </div>
+
+        <select
+          id="softwareSelect"
+          aria-label="Filter by software"
+          class="rounded-xl bg-surface border border-white/15 focus:border-lime-bright focus:outline-none px-3.5 py-2.5 text-sm font-medium text-white cursor-pointer"
+        >
+          <option value="ALL">All Software</option>
+          <option value="Premiere Pro">Premiere Pro</option>
+          <option value="After Effects">After Effects</option>
+          <option value="CapCut">CapCut</option>
+          <option value="SFX">SFX / Audio</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Active Filter Summary Bar -->
+    <div id="filterStatusBar" class="flex flex-wrap items-center justify-between gap-2 mb-6 text-xs text-mutedText">
+      <div id="resultsCountText">Showing packs</div>
+      <button
+        id="resetFiltersBtn"
+        type="button"
+        class="hidden text-lime-bright hover:underline font-semibold cursor-pointer"
+      >
+        Reset Filters
+      </button>
+    </div>
+
+    <!-- Catalog Grid -->
+    <div id="catalogGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- Cards rendered by JS -->
+    </div>
+
+    <!-- Empty State -->
+    <div id="emptyState" class="hidden rounded-2xl bg-surface border border-white/10 p-10 text-center my-6">
+      <p class="text-base font-bold text-white mb-1">No matching editing packs found</p>
+      <p class="text-sm text-mutedText mb-4">Try clearing your search keyword or switching categories.</p>
+      <button
+        id="emptyResetBtn"
+        type="button"
+        class="lime-btn rounded-xl px-5 py-2.5 text-xs font-extrabold uppercase tracking-wider cursor-pointer"
+      >
+        Show All Packs
+      </button>
+    </div>
+
+    <!-- Purchased / Unlocked Downloads Vault Section (Shown dynamically when orders are completed) -->
+    <section id="unlockedVaultSection" class="hidden mt-14 rounded-2xl bg-surface border border-lime/40 p-5 sm:p-7">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/10 pb-4 mb-5">
+        <div>
+          <span class="inline-flex items-center gap-1.5 rounded-full bg-lime/15 border border-lime/40 px-2.5 py-0.5 text-[11px] font-bold text-lime-bright mb-1">
+            ✓ Unlocked Downloads
+          </span>
+          <h3 class="text-xl font-black text-white">Your Ready-to-Download ZIP Packs</h3>
+          <p class="font-ethiopic text-xs text-mutedText">የተከፈለባቸውን እና ነፃ ፋይሎች ከታች ማውረድ ይችላሉ</p>
+        </div>
+        <span id="unlockedCountLabel" class="text-xs font-bold text-lime-bright">0 Packs Unlocked</span>
+      </div>
+      <div id="unlockedPacksList" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- Populated dynamically -->
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-white/10 bg-surface mt-12 py-8">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-mutedText">
+      <div class="flex items-center gap-2">
+        <span class="font-black text-white">Cine<span class="text-lime-bright">Flux</span> Store</span>
+        <span>•</span>
+        <span class="font-ethiopic">ለኢትዮጵያ የቪዲዮ ኢዲተሮች የተዘጋጀ</span>
+      </div>
+      <div>Telebirr • CBE Birr • Bank Transfer • Instant ZIP Delivery</div>
+    </div>
+  </footer>
+
+  <!-- Interactive Pack Preview Modal -->
+  <div
+    id="previewModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4 overflow-y-auto"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalTitle"
+  >
+    <div class="relative w-full max-w-2xl rounded-2xl bg-surface border border-white/15 shadow-[0_28px_80px_rgba(0,0,0,0.9)] overflow-hidden my-auto">
+      <!-- Modal Header -->
+      <div class="flex items-start justify-between gap-4 border-b border-white/10 bg-elevated px-5 py-4">
+        <div>
+          <div class="flex items-center gap-2 mb-1">
+            <span id="modalCategoryBadge" class="rounded-md bg-lime/15 border border-lime/40 px-2 py-0.5 text-[11px] font-bold text-lime-bright"></span>
+            <span id="modalSizeBadge" class="rounded-md bg-white/10 px-2 py-0.5 text-[11px] font-semibold text-mutedText"></span>
+          </div>
+          <h3 id="modalTitle" class="text-lg sm:text-xl font-black text-white"></h3>
+          <p id="modalAmharicSub" class="font-ethiopic text-xs text-lime-bright/90 mt-0.5"></p>
+        </div>
+        <button
+          id="closePreviewBtn"
+          type="button"
+          aria-label="Close preview"
+          class="rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 p-2 text-mutedText hover:text-white transition cursor-pointer"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="p-5 sm:p-6 space-y-5">
+        <!-- Simulated Before / After or Audio/Transition Preview Stage -->
+        <div class="rounded-xl bg-void border border-white/10 p-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <span class="text-xs font-bold uppercase tracking-wider text-mutedText">Interactive Preview Stage</span>
+            <div class="inline-flex rounded-lg bg-elevated p-1 border border-white/10">
+              <button
+                id="toggleBeforeBtn"
+                type="button"
+                class="rounded-md px-3 py-1 text-xs font-bold transition cursor-pointer bg-white/15 text-white"
+              >
+                Before / Raw
+              </button>
+              <button
+                id="toggleAfterBtn"
+                type="button"
+                class="rounded-md px-3 py-1 text-xs font-bold transition cursor-pointer text-mutedText hover:text-white"
+              >
+                After / Graded
+              </button>
+            </div>
+          </div>
+
+          <div id="previewStageVisual" class="rounded-xl border border-white/10 p-5 transition-all duration-300 bg-[#0d100f]">
+            <div class="flex items-center justify-between gap-4">
+              <div class="space-y-1.5">
+                <div id="previewModeLabel" class="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-2.5 py-0.5 text-[11px] font-bold text-white">
+                  RAW / UNGRADED
+                </div>
+                <p id="previewStageDesc" class="text-sm font-semibold text-white"></p>
+                <p id="previewStageDetail" class="text-xs text-mutedText"></p>
+              </div>
+              <button
+                id="simPlayBtn"
+                type="button"
+                class="lime-btn shrink-0 rounded-xl px-4 py-2.5 text-xs font-black uppercase tracking-wider cursor-pointer"
+              >
+                ▶ Test Effect
+              </button>
+            </div>
+
+            <!-- Waveform / Transition Bar -->
+            <div id="previewMeter" class="mt-4 flex items-end gap-1 h-10 bg-black/50 rounded-lg p-2 border border-white/5">
+              <!-- Bars populated by JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Description & Software Compatibility -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="rounded-xl bg-elevated/70 border border-white/10 p-4">
+            <h4 class="text-xs font-extrabold uppercase tracking-wider text-lime-bright mb-2">Compatibility &amp; Specs</h4>
+            <p id="modalDescription" class="text-xs sm:text-sm text-mutedText leading-relaxed mb-3"></p>
+            <div id="modalSoftwareTags" class="flex flex-wrap gap-1.5"></div>
+          </div>
+
+          <div class="rounded-xl bg-elevated/70 border border-white/10 p-4">
+            <h4 class="text-xs font-extrabold uppercase tracking-wider text-amberSun mb-2">ZIP Package Contents</h4>
+            <ul id="modalContentsList" class="space-y-1.5 text-xs text-white/90"></ul>
+          </div>
+        </div>
+
+        <!-- Modal Footer Actions -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2 border-t border-white/10">
+          <div>
+            <span class="text-xs text-mutedText block">Price (ETB)</span>
+            <span id="modalPriceText" class="text-2xl font-black text-lime-bright"></span>
+          </div>
+          <div class="flex items-center gap-3">
+            <button
+              id="modalAddToBagBtn"
+              type="button"
+              class="lime-btn w-full sm:w-auto rounded-xl px-6 py-3 text-sm font-black uppercase tracking-wide cursor-pointer"
+            >
+              Add to Bag
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Shopping Bag & Ethiopia Checkout Drawer -->
+  <div
+    id="bagDrawer"
+    class="fixed inset-0 z-50 hidden justify-end bg-black/75 backdrop-blur-sm"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Shopping Bag and Checkout"
+  >
+    <div class="relative w-full max-w-lg bg-surface border-l border-white/15 h-full flex flex-col justify-between overflow-y-auto shadow-2xl">
+      <!-- Drawer Top -->
+      <div>
+        <div class="sticky top-0 z-10 flex items-center justify-between border-b border-white/10 bg-elevated/95 backdrop-blur px-5 py-4">
+          <div>
+            <h3 class="text-lg font-black text-white flex items-center gap-2">
+              <span>Your Editing Bag</span>
+              <span id="drawerItemCount" class="rounded-full bg-lime text-void text-xs font-extrabold px-2 py-0.5">0</span>
+            </h3>
+            <p class="font-ethiopic text-xs text-mutedText">የተመረጡ ፓኮች እና የክፍያ መረጃ</p>
+          </div>
+          <button
+            id="closeBagBtn"
+            type="button"
+            aria-label="Close bag drawer"
+            class="rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 p-2 text-mutedText hover:text-white transition cursor-pointer"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Bag Items Container -->
+        <div id="bagItemsContainer" class="p-5 space-y-3">
+          <!-- Dynamically rendered -->
+        </div>
+
+        <!-- Empty Bag Message -->
+        <div id="emptyBagBox" class="px-5 py-12 text-center">
+          <div class="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-elevated border border-white/10 text-lime-bright font-black">
+            Pr
+          </div>
+          <p class="text-sm font-bold text-white">Your bag is currently empty</p>
+          <p class="font-ethiopic text-xs text-mutedText mt-1">የሚፈልጉትን የኢዲት ፓክ ወደ ባግ ያክሉ</p>
+        </div>
+
+        <!-- Ethiopia Checkout Form -->
+        <form id="checkoutForm" class="hidden px-5 pb-6 pt-2 space-y-4 border-t border-white/10">
+          <div class="flex items-center justify-between">
+            <h4 class="text-sm font-extrabold uppercase tracking-wider text-lime-bright">Ethiopia Checkout (ETB)</h4>
+            <span class="text-[11px] text-mutedText">Instant ZIP Unlock</span>
+          </div>
+
+          <!-- Payment Method Selector -->
+          <div>
+            <label class="block text-xs font-semibold text-white mb-2">Select Payment Method / የመክፈያ መንገድ</label>
+            <div class="grid grid-cols-3 gap-2">
+              <button
+                type="button"
+                data-payment="Telebirr"
+                class="payment-method-btn rounded-xl border border-lime bg-lime/15 px-2.5 py-2.5 text-center transition cursor-pointer"
+              >
+                <span class="block text-xs font-extrabold text-lime-bright">Telebirr</span>
+                <span class="block text-[10px] text-white/80">ቴሌብር</span>
+              </button>
+
+              <button
+                type="button"
+                data-payment="CBE Birr"
+                class="payment-method-btn rounded-xl border border-white/15 bg-elevated px-2.5 py-2.5 text-center transition cursor-pointer"
+              >
+                <span class="block text-xs font-extrabold text-white">CBE Birr</span>
+                <span class="block text-[10px] text-mutedText">ሲቢኢ ብር</span>
+              </button>
+
+              <button
+                type="button"
+                data-payment="Bank Transfer"
+                class="payment-method-btn rounded-xl border border-white/15 bg-elevated px-2.5 py-2.5 text-center transition cursor-pointer"
+              >
+                <span class="block text-xs font-extrabold text-white">Bank</span>
+                <span class="block text-[10px] text-mutedText">ባንክ ትራንስፈር</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Payment Instructions Box -->
+          <div id="paymentInstructionBox" class="rounded-xl bg-elevated border border-amberSun/40 p-3.5 text-xs space-y-1">
+            <div class="flex items-center justify-between">
+              <span id="paymentProviderTitle" class="font-extrabold text-amberSun">Telebirr Merchant / Mobile</span>
+              <span class="rounded bg-amberSun/15 px-1.5 py-0.5 text-[10px] font-bold text-amberSun">ETB</span>
+            </div>
+            <p id="paymentAccountDetail" class="text-white font-semibold"></p>
+            <p id="paymentStepsDetail" class="text-mutedText leading-relaxed"></p>
+          </div>
+
+          <!-- Buyer Contact & Reference -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="buyerName" class="block text-xs font-semibold text-mutedText mb-1">Editor Name / ስም *</label>
+              <input
+                id="buyerName"
+                type="text"
+                required
+                placeholder="e.g. Dawit Bekele"
+                class="w-full rounded-xl bg-void border border-white/15 focus:border-lime-bright focus:outline-none px-3 py-2 text-sm text-white"
+              />
+            </div>
+            <div>
+              <label for="buyerPhone" class="block text-xs font-semibold text-mutedText mb-1">Phone / Telegram *</label>
+              <input
+                id="buyerPhone"
+                type="text"
+                required
+                placeholder="0911..."
+                class="w-full rounded-xl bg-void border border-white/15 focus:border-lime-bright focus:outline-none px-3 py-2 text-sm text-white"
+              />
+            </div>
+          </div>
+
+          <div id="txRefFieldWrap">
+            <label for="txReference" class="block text-xs font-semibold text-mutedText mb-1">
+              Transaction ID / Receipt Ref (Optional for Demo)
+            </label>
+            <input
+              id="txReference"
+              type="text"
+              placeholder="e.g. TXN-8849201ETB"
+              class="w-full rounded-xl bg-void border border-white/15 focus:border-lime-bright focus:outline-none px-3 py-2 text-sm text-white"
+            />
+          </div>
+
+          <!-- Order Summary -->
+          <div class="rounded-xl bg-void border border-white/10 p-3.5 space-y-1.5 text-xs">
+            <div class="flex justify-between text-mutedText">
+              <span>Subtotal</span>
+              <span id="summarySubtotal">0 ETB</span>
+            </div>
+            <div class="flex justify-between text-mutedText">
+              <span>Bundle Delivery</span>
+              <span class="text-lime-bright font-semibold">Digital ZIP (0 ETB)</span>
+            </div>
+            <div class="flex justify-between text-sm font-black text-white pt-2 border-t border-white/10">
+              <span>Total to Pay</span>
+              <span id="summaryTotal" class="text-lime-bright">0 ETB</span>
+            </div>
+          </div>
+
+          <button
+            id="completeOrderBtn"
+            type="submit"
+            class="lime-btn w-full rounded-xl py-3.5 text-sm font-black uppercase tracking-wider cursor-pointer"
+          >
+            Confirm Order &amp; Unlock ZIPs
+          </button>
+        </form>
+
+        <!-- Order Confirmation Banner inside Drawer -->
+        <div id="orderSuccessBox" class="hidden mx-5 mb-6 rounded-2xl bg-lime/10 border border-lime p-4 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-sm font-black text-lime-bright">✓ Order Confirmed &amp; Unlocked!</span>
+            <span id="orderCodeBadge" class="rounded bg-lime text-void px-2 py-0.5 text-[11px] font-extrabold"></span>
+          </div>
+          <p class="font-ethiopic text-xs text-white">
+            ትዕዛዝዎ ተረጋግጧል። ፋይሎችዎ በታች ባለው "Your Ready-to-Download ZIP Packs" ክፍል ተከፍተዋል።
+          </p>
+          <button
+            id="scrollToVaultBtn"
+            type="button"
+            class="w-full rounded-xl bg-elevated hover:bg-[#1c221f] border border-lime/50 py-2 text-xs font-extrabold text-lime-bright transition cursor-pointer"
+          >
+            View Unlocked Downloads
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div
+    id="toastBanner"
+    class="fixed bottom-5 right-5 z-[60] hidden max-w-sm rounded-xl bg-elevated border border-lime px-4 py-3 text-xs font-bold text-white shadow-[0_12px_32px_rgba(0,0,0,0.85)]"
+  >
+    <span id="toastMessage" class="text-lime-bright"></span>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. CineFlux Store Catalog Data (Prices in ETB)
+    // =========================================================================
+    const PACKS = [
+      {
+        id: 'pack-fade-audio',
+        title: 'Smooth Fade & Audio Transitions Pack',
+        amharicSubtitle: 'ለስላሳ የድምጽ እና የቪዲዮ መሸጋገሪያ ፓክ',
+        category: 'Transitions',
+        software: ['Premiere Pro', 'CapCut'],
+        priceETB: 450,
+        size: '640 MB',
+        badge: 'Best Seller',
+        badgeTone: 'lime',
+        description:
+          'Custom exponential & logarithmic audio fades plus whip-pan and dip-to-dark video transitions engineered for YouTube storytelling, interviews, and reels.',
+        contents: [
+          '35+ Smooth Audio Fade Presets (.prfpset)',
+          '24 Seamless Video Transitions (4K)',
+          'CapCut Desktop & Mobile Project Templates',
+          'Step-by-Step Setup Guide (README.pdf)'
+        ],
+        beforeText: 'Abrupt cut with harsh audio pop between voiceover clips',
+        afterText: 'Seamless cross-fade with punchy sub-bass dip & clean motion',
+        accentColor: '#9EE814'
+      },
+      {
+        id: 'pack-cine-luts',
+        title: 'Cinematic LUTs & Color Grade Pack',
+        amharicSubtitle: 'ሲኒማቲክ የቀለም ማስተካከያ (LUTs) ስብስብ',
+        category: 'Presets',
+        software: ['Premiere Pro', 'After Effects', 'CapCut'],
+        priceETB: 600,
+        size: '420 MB',
+        badge: 'Studio Grade',
+        badgeTone: 'amber',
+        description:
+          'Film-inspired creative cubes and Lumetri/Color presets balanced for Ethiopian sunlight, warm indoor tungsten lamps, and night neon scenes without clipping skin tones.',
+        contents: [
+          '28 Creative & Log-to-Rec709 .CUBE LUTs',
+          'Warm Golden Hour & Amber Highlight Presets',
+          'Skin-Tone Protection Adjustment Layers',
+          'Before/After Reference Stills'
+        ],
+        beforeText: 'Flat log footage with harsh highlights and dull shadows',
+        afterText: 'Rich emerald/charcoal shadows with warm amber sun highlights',
+        accentColor: '#F59E0B'
+      },
+      {
+        id: 'pack-ethio-sfx',
+        title: 'Ethiopian & Studio SFX Bundle',
+        amharicSubtitle: 'የድምጽ ውጤቶች (SFX) እና የስቱዲዮ ድምጾች ጥቅል',
+        category: 'SFX & Audio',
+        software: ['SFX', 'Premiere Pro', 'After Effects', 'CapCut'],
+        priceETB: 550,
+        size: '1.4 GB',
+        badge: '24-Bit WAV',
+        badgeTone: 'lime',
+        description:
+          'High-impact risers, whooshes, sub drops, camera shutters, UI clicks, and culturally resonant ambient beds ready for fast drag-and-drop editing.',
+        contents: [
+          '120+ Mastered 24-bit / 48kHz WAV Sound Effects',
+          'Whooshes, Risers, Impacts & Sub Drops',
+          'Ambience & Foley Textures for Vlogs/Docs',
+          'Categorized Folders for Instant Search'
+        ],
+        beforeText: 'Dry narration track with dead silence between cuts',
+        afterText: 'Dynamic riser, crisp whoosh & subtle room bed driving pace',
+        accentColor: '#A6F016'
+      },
+      {
+        id: 'pack-motion-ae-pr',
+        title: 'Premiere / After Effects Motion Pack',
+        amharicSubtitle: 'ሞሽን ግራፊክስ፣ ታይትልስ እና ኮል-አውት ቴምፕሌቶች',
+        category: 'Project Files',
+        software: ['After Effects', 'Premiere Pro'],
+        priceETB: 850,
+        size: '1.8 GB',
+        badge: 'Pro Bundle',
+        badgeTone: 'amber',
+        description:
+          'Modern kinetic titles, social lower-thirds, kinetic callouts, and editable MOGRT/AEP project files built to save hours on client commercials and channels.',
+        contents: [
+          '40+ Editable .MOGRT & .AEP Motion Templates',
+          'Kinetic Headlines, Callouts & Lower Thirds',
+          'Expression-Controlled Speed & Color Sliders',
+          'Full Project Files with Font Links'
+        ],
+        beforeText: 'Static text boxes with basic default font alignment',
+        afterText: 'Snappy elastic motion titles with neon/amber accent highlights',
+        accentColor: '#9EE814'
+      },
+      {
+        id: 'pack-free-starter',
+        title: 'Free Starter Pack (Day 18 Edit Kit)',
+        amharicSubtitle: 'ነፃ የመነሻ ፓክ — ፕሪሴት፣ ትራንዚሽን እና ኤስ.ኤፍ.ኤክስ',
+        category: 'Presets',
+        software: ['Premiere Pro', 'CapCut', 'SFX'],
+        priceETB: 0,
+        size: '185 MB',
+        badge: 'FREE • 0 ETB',
+        badgeTone: 'lime',
+        description:
+          'Test the CineFlux workflow for free! Includes starter fade/zoom presets, 10 essential sound effects, and a clean timeline starter project.',
+        contents: [
+          '8 Starter Presets (Fade In/Out + Zoom)',
+          '10 Essential Whoosh & Pop SFX (.WAV)',
+          '1 Sample Timeline Project File',
+          'Quick-Start Editing Checklist'
+        ],
+        beforeText: 'Starting from scratch on a blank timeline',
+        afterText: 'Instant starter kit with pro fades & crisp SFX ready to test',
+        accentColor: '#9EE814'
+      }
+    ];
+
+    const CATEGORIES = ['All Packs', 'Presets', 'Transitions', 'SFX & Audio', 'Project Files'];
+
+    const PAYMENT_METHODS = {
+      Telebirr: {
+        title: 'Telebirr Merchant / ቴሌብር ክፍያ',
+        account: 'Telebirr No: +251 911 45 82 90  •  Name: CineFlux Studio ET',
+        steps:
+          'Send the exact ETB total via Telebirr, enter your phone/transaction reference below, and click Confirm Order to unlock your ZIP files immediately.'
+      },
+      'CBE Birr': {
+        title: 'CBE Birr / ሲቢኢ ብር ክፍያ',
+        account: 'CBE Account: 1000482917362  •  Name: CineFlux Digital Media',
+        steps:
+          'Transfer the ETB total via CBE Birr or Mobile Banking, add your transaction note/reference, and confirm your order to unlock downloads.'
+      },
+      'Bank Transfer': {
+        title: 'Bank Transfer (CBE / Dashen / Awash)',
+        account: 'CBE: 1000482917362  |  Awash: 01320987451200',
+        steps:
+          'Complete your bank transfer for the ETB order total, provide your reference code below, and confirm to unlock your pack download links.'
+      }
+    };
+
+    // =========================================================================
+    // 2. Application State
+    // =========================================================================
+    const state = {
+      selectedCategory: 'All Packs',
+      selectedSoftware: 'ALL',
+      searchQuery: '',
+      bag: [], // { packId, qty }
+      unlockedPackIds: ['pack-free-starter'], // Free starter accessible anytime or unlocked on order
+      activePreviewPackId: null,
+      previewMode: 'before', // 'before' | 'after'
+      selectedPayment: 'Telebirr'
+    };
+
+    // =========================================================================
+    // 3. DOM References
+    // =========================================================================
+    const categoryNav = document.getElementById('categoryNav');
+    const mobileCategoryNav = document.getElementById('mobileCategoryNav');
+    const catalogGrid = document.getElementById('catalogGrid');
+    const emptyState = document.getElementById('emptyState');
+    const resultsCountText = document.getElementById('resultsCountText');
+    const resetFiltersBtn = document.getElementById('resetFiltersBtn');
+    const emptyResetBtn = document.getElementById('emptyResetBtn');
+    const searchInput = document.getElementById('searchInput');
+    const softwareSelect = document.getElementById('softwareSelect');
+
+    const bagCountBadge = document.getElementById('bagCountBadge');
+    const openBagBtn = document.getElementById('openBagBtn');
+    const closeBagBtn = document.getElementById('closeBagBtn');
+    const bagDrawer = document.getElementById('bagDrawer');
+    const drawerItemCount = document.getElementById('drawerItemCount');
+    const bagItemsContainer = document.getElementById('bagItemsContainer');
+    const emptyBagBox = document.getElementById('emptyBagBox');
+    const checkoutForm = document.getElementById('checkoutForm');
+    const summarySubtotal = document.getElementById('summarySubtotal');
+    const summaryTotal = document.getElementById('summaryTotal');
+    const orderSuccessBox = document.getElementById('orderSuccessBox');
+    const orderCodeBadge = document.getElementById('orderCodeBadge');
+    const scrollToVaultBtn = document.getElementById('scrollToVaultBtn');
+
+    const previewModal = document.getElementById('previewModal');
+    const closePreviewBtn = document.getElementById('closePreviewBtn');
+    const toggleBeforeBtn = document.getElementById('toggleBeforeBtn');
+    const toggleAfterBtn = document.getElementById('toggleAfterBtn');
+    const simPlayBtn = document.getElementById('simPlayBtn');
+    const modalAddToBagBtn = document.getElementById('modalAddToBagBtn');
+    const freeStarterCtaBtn = document.getElementById('freeStarterCtaBtn');
+
+    const unlockedVaultSection = document.getElementById('unlockedVaultSection');
+    const unlockedPacksList = document.getElementById('unlockedPacksList');
+    const unlockedCountLabel = document.getElementById('unlockedCountLabel');
+
+    const toastBanner = document.getElementById('toastBanner');
+    const toastMessage = document.getElementById('toastMessage');
+
+    // =========================================================================
+    // 4. Helper & Formatting Functions
+    // =========================================================================
+    function formatETB(amount) {
+      if (amount === 0) return 'FREE • 0 ETB';
+      return `${amount.toLocaleString()} ETB`;
+    }
+
+    function showToast(msg) {
+      toastMessage.textContent = msg;
+      toastBanner.classList.remove('hidden');
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => {
+        toastBanner.classList.add('hidden');
+      }, 2800);
+    }
+
+    function getPackById(id) {
+      return PACKS.find((p) => p.id === id);
+    }
+
+    // =========================================================================
+    // 5. Category & Catalog Rendering
+    // =========================================================================
+    function renderCategoryTabs() {
+      const makeBtnHTML = (cat, isMobile = false) => {
+        const active = state.selectedCategory === cat;
+        const baseCls = isMobile
+          ? 'px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition cursor-pointer'
+          : 'px-3.5 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer';
+        const activeCls = active
+          ? 'bg-lime text-void shadow-[0_0_14px_rgba(158,232,20,0.3)]'
+          : 'text-mutedText hover:text-white hover:bg-white/5';
+        return `<button type="button" data-category="${cat}" class="${baseCls} ${activeCls}">${cat}</button>`;
+      };
+
+      categoryNav.innerHTML = CATEGORIES.map((c) => makeBtnHTML(c, false)).join('');
+      mobileCategoryNav.innerHTML = CATEGORIES.map((c) => makeBtnHTML(c, true)).join('');
+
+      document.querySelectorAll('[data-category]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.selectedCategory = btn.getAttribute('data-category');
+          renderCategoryTabs();
+          renderCatalog();
+        });
+      });
+    }
+
+    function getFilteredPacks() {
+      const q = state.searchQuery.trim().toLowerCase();
+      return PACKS.filter((pack) => {
+        const matchesCat =
+          state.selectedCategory === 'All Packs' || pack.category === state.selectedCategory;
+        const matchesSw =
+          state.selectedSoftware === 'ALL' || pack.software.includes(state.selectedSoftware);
+        const matchesSearch =
+          !q ||
+          pack.title.toLowerCase().includes(q) ||
+          pack.amharicSubtitle.toLowerCase().includes(q) ||
+          pack.description.toLowerCase().includes(q) ||
+          pack.software.some((s) => s.toLowerCase().includes(q)) ||
+          pack.category.toLowerCase().includes(q);
+        return matchesCat && matchesSw && matchesSearch;
+      });
+    }
+
+    function renderCatalog() {
+      const filtered = getFilteredPacks();
+      const hasActiveFilters =
+        state.selectedCategory !== 'All Packs' ||
+        state.selectedSoftware !== 'ALL' ||
+        state.searchQuery.trim() !== '';
+
+      resetFiltersBtn.classList.toggle('hidden', !hasActiveFilters);
+      resultsCountText.textContent = `Showing ${filtered.length} of ${PACKS.length} editing packs`;
+
+      if (filtered.length === 0) {
+        catalogGrid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      catalogGrid.innerHTML = filtered
+        .map((pack) => {
+          const isUnlocked = state.unlockedPackIds.includes(pack.id);
+          const badgeStyle =
+            pack.badgeTone === 'amber'
+              ? 'bg-amberSun/15 text-amberSun border-amberSun/40'
+              : 'bg-lime/15 text-lime-bright border-lime/40';
+
+          const swTags = pack.software
+            .map(
+              (sw) =>
+                `<span class="rounded-md bg-void/90 border border-white/10 px-2 py-0.5 text-[11px] font-semibold text-mutedText">${sw}</span>`
+            )
+            .join('');
+
+          return `
+            <article class="card-surface rounded-2xl p-5 flex flex-col justify-between">
+              <div>
+                <!-- Top Badge & File Size -->
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  <span class="rounded-lg border px-2.5 py-0.5 text-[11px] font-extrabold tracking-wide ${badgeStyle}">
+                    ${pack.badge}
+                  </span>
+                  <span class="text-xs font-semibold text-mutedText">${pack.size} • ZIP</span>
+                </div>
+
+                <!-- Visual Thumbnail Strip -->
+                <div
+                  role="button"
+                  tabindex="0"
+                  data-preview-id="${pack.id}"
+                  class="pack-preview-trigger group relative mb-4 h-32 rounded-xl bg-void border border-white/10 overflow-hidden p-3.5 flex flex-col justify-between cursor-pointer"
+                >
+                  <div class="flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-mutedText">
+                    <span>${pack.category}</span>
+                    <span class="text-lime-bright group-hover:underline">▶ Preview</span>
+                  </div>
+                  <div class="flex items-end justify-between gap-2">
+                    <div class="space-y-1 max-w-[72%]">
+                      <div class="h-1.5 w-24 rounded-full bg-white/15 overflow-hidden">
+                        <div class="h-full w-4/5 rounded-full" style="background-color: ${pack.accentColor};"></div>
+                      </div>
+                      <p class="text-[11px] text-white/85 line-clamp-1 font-medium">${pack.afterText}</p>
+                    </div>
+                    <span class="h-8 w-8 rounded-full flex items-center justify-center bg-elevated border border-white/15 text-lime-bright group-hover:scale-105 transition">
+                      ▶
+                    </span>
+                  </div>
+                </div>
+
+                <!-- Title & Amharic Subtitle -->
+                <h3 class="text-lg font-extrabold text-white leading-snug">${pack.title}</h3>
+                <p class="font-ethiopic text-xs text-lime-bright/90 mt-1 mb-2.5">${pack.amharicSubtitle}</p>
+
+                <!-- Short Description -->
+                <p class="text-xs text-mutedText leading-relaxed mb-3.5 line-clamp-2">${pack.description}</p>
+
+                <!-- Software Tags -->
+                <div class="flex flex-wrap gap-1.5 mb-5">${swTags}</div>
+              </div>
+
+              <!-- Price + Actions -->
+              <div class="pt-3.5 border-t border-white/10 flex items-center justify-between gap-2">
+                <div>
+                  <span class="text-[10px] uppercase tracking-wider text-mutedText block">Price</span>
+                  <span class="text-base font-black ${pack.priceETB === 0 ? 'text-lime-bright' : 'text-white'}">${formatETB(pack.priceETB)}</span>
+                </div>
+
+                <div class="flex items-center gap-2">
+                  <button
+                    type="button"
+                    data-preview-id="${pack.id}"
+                    class="pack-preview-trigger rounded-xl bg-elevated hover:bg-white/10 border border-white/15 px-3 py-2 text-xs font-bold text-white transition cursor-pointer"
+                  >
+                    Preview
+                  </button>
+                  <button
+                    type="button"
+                    data-add-id="${pack.id}"
+                    class="add-to-bag-btn rounded-xl px-3.5 py-2 text-xs font-black transition cursor-pointer ${
+                      isUnlocked && pack.priceETB === 0
+                        ? 'bg-lime/20 text-lime-bright border border-lime/40 hover:bg-lime/30'
+                        : 'lime-btn'
+                    }"
+                  >
+                    ${pack.priceETB === 0 ? 'Get Free' : 'Add to Bag'}
+                  </button>
+                </div>
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+
+      // Attach preview triggers
+      document.querySelectorAll('.pack-preview-trigger').forEach((el) => {
+        const handler = () => openPreviewModal(el.getAttribute('data-preview-id'));
+        el.addEventListener('click', handler);
+        el.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            handler();
+          }
+        });
+      });
+
+      // Attach Add to Bag triggers
+      document.querySelectorAll('.add-to-bag-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          addToBag(btn.getAttribute('data-add-id'));
+        });
+      });
+    }
+
+    // =========================================================================
+    // 6. Interactive Preview Modal Logic
+    // =========================================================================
+    function buildPreviewBars(activeEffect = false) {
+      const meter = document.getElementById('previewMeter');
+      const heights = [32, 65, 45, 90, 55, 80, 40, 95, 60, 75, 50, 88, 42, 70, 58, 82, 38, 66];
+      meter.innerHTML = heights
+        .map((h, idx) => {
+          const isAmber = idx % 5 === 3;
+          const colorCls = isAmber ? 'bg-amberSun' : 'bg-lime-bright';
+          const animCls = activeEffect ? 'audio-bar' : '';
+          return `<div class="flex-1 rounded-t ${colorCls} ${animCls}" style="height: ${h}%; animation-delay: ${(idx * 0.06).toFixed(2)}s;"></div>`;
+        })
+        .join('');
+    }
+
+    function updatePreviewStage() {
+      const pack = getPackById(state.activePreviewPackId);
+      if (!pack) return;
+
+      const isAfter = state.previewMode === 'after';
+      const stage = document.getElementById('previewStageVisual');
+      const modeLabel = document.getElementById('previewModeLabel');
+      const stageDesc = document.getElementById('previewStageDesc');
+      const stageDetail = document.getElementById('previewStageDetail');
+
+      toggleBeforeBtn.className = `rounded-md px-3 py-1 text-xs font-bold transition cursor-pointer ${
+        !isAfter ? 'bg-white/15 text-white' : 'text-mutedText hover:text-white'
+      }`;
+      toggleAfterBtn.className = `rounded-md px-3 py-1 text-xs font-bold transition cursor-pointer ${
+        isAfter ? 'bg-lime text-void' : 'text-mutedText hover:text-white'
+      }`;
+
+      if (isAfter) {
+        stage.className =
+          'rounded-xl border border-lime/45 p-5 transition-all duration-300 bg-gradient-to-r from-[#111812] via-[#151c13] to-[#1b160d]';
+        modeLabel.className =
+          'inline-flex items-center gap-1.5 rounded-full bg-lime/20 border border-lime/50 px-2.5 py-0.5 text-[11px] font-extrabold text-lime-bright';
+        modeLabel.textContent = 'AFTER • CINEFLUX APPLIED';
+        stageDesc.textContent = pack.afterText;
+        stageDetail.textContent = `Active on ${pack.software.join(' & ')} • Ready for export`;
+      } else {
+        stage.className =
+          'rounded-xl border border-white/10 p-5 transition-all duration-300 bg-[#0d100f]';
+        modeLabel.className =
+          'inline-flex items-center gap-1.5 rounded-full bg-white/10 px-2.5 py-0.5 text-[11px] font-bold text-mutedText';
+        modeLabel.textContent = 'BEFORE • RAW TIMELINE';
+        stageDesc.textContent = pack.beforeText;
+        stageDetail.textContent = 'Toggle "After / Graded" or click Test Effect to audition';
+      }
+    }
+
+    function openPreviewModal(packId) {
+      const pack = getPackById(packId);
+      if (!pack) return;
+
+      state.activePreviewPackId = packId;
+      state.previewMode = 'after';
+
+      document.getElementById('modalCategoryBadge').textContent = pack.category;
+      document.getElementById('modalSizeBadge').textContent = `${pack.size} • ZIP Bundle`;
+      document.getElementById('modalTitle').textContent = pack.title;
+      document.getElementById('modalAmharicSub').textContent = pack.amharicSubtitle;
+      document.getElementById('modalDescription').textContent = pack.description;
+      document.getElementById('modalPriceText').textContent = formatETB(pack.priceETB);
+
+      document.getElementById('modalSoftwareTags').innerHTML = pack.software
+        .map(
+          (sw) =>
+            `<span class="rounded-md bg-void border border-lime/30 px-2.5 py-1 text-xs font-bold text-lime-bright">${sw}</span>`
+        )
+        .join('');
+
+      document.getElementById('modalContentsList').innerHTML = pack.contents
+        .map(
+          (item) =>
+            `<li class="flex items-start gap-2"><span class="text-lime-bright font-bold">✓</span><span>${item}</span></li>`
+        )
+        .join('');
+
+      modalAddToBagBtn.textContent = pack.priceETB === 0 ? 'Get Free Starter Pack' : 'Add to Bag';
+
+      updatePreviewStage();
+      buildPreviewBars(false);
+
+      previewModal.classList.remove('hidden');
+      previewModal.classList.add('flex');
+    }
+
+    function closePreviewModal() {
+      previewModal.classList.add('hidden');
+      previewModal.classList.remove('flex');
+      buildPreviewBars(false);
+    }
+
+    // =========================================================================
+    // 7. Shopping Bag & Ethiopia Checkout Logic
+    // =========================================================================
+    function addToBag(packId) {
+      const pack = getPackById(packId);
+      if (!pack) return;
+
+      // If free starter pack, also unlock right away if desired while keeping in bag/order flow
+      const existing = state.bag.find((item) => item.packId === packId);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        state.bag.push({ packId, qty: 1 });
+      }
+
+      orderSuccessBox.classList.add('hidden');
+      renderBag();
+      showToast(`Added "${pack.title}" to Bag`);
+    }
+
+    function updateBagQty(packId, delta) {
+      const idx = state.bag.findIndex((i) => i.packId === packId);
+      if (idx === -1) return;
+      state.bag[idx].qty += delta;
+      if (state.bag[idx].qty <= 0) {
+        state.bag.splice(idx, 1);
+      }
+      renderBag();
+    }
+
+    function removeFromBag(packId) {
+      state.bag = state.bag.filter((i) => i.packId !== packId);
+      renderBag();
+    }
+
+    function getBagTotals() {
+      let count = 0;
+      let subtotal = 0;
+      state.bag.forEach((item) => {
+        const pack = getPackById(item.packId);
+        if (pack) {
+          count += item.qty;
+          subtotal += pack.priceETB * item.qty;
+        }
+      });
+      return { count, subtotal, total: subtotal };
+    }
+
+    function renderPaymentInstruction() {
+      const info = PAYMENT_METHODS[state.selectedPayment] || PAYMENT_METHODS.Telebirr;
+      document.getElementById('paymentProviderTitle').textContent = info.title;
+      document.getElementById('paymentAccountDetail').textContent = info.account;
+      document.getElementById('paymentStepsDetail').textContent = info.steps;
+
+      document.querySelectorAll('.payment-method-btn').forEach((btn) => {
+        const method = btn.getAttribute('data-payment');
+        const active = method === state.selectedPayment;
+        btn.className = active
+          ? 'payment-method-btn rounded-xl border border-lime bg-lime/15 px-2.5 py-2.5 text-center transition cursor-pointer'
+          : 'payment-method-btn rounded-xl border border-white/15 bg-elevated hover:border-white/30 px-2.5 py-2.5 text-center transition cursor-pointer';
+      });
+    }
+
+    function renderBag() {
+      const { count, subtotal, total } = getBagTotals();
+      bagCountBadge.textContent = count;
+      drawerItemCount.textContent = count;
+
+      if (state.bag.length === 0) {
+        bagItemsContainer.innerHTML = '';
+        emptyBagBox.classList.remove('hidden');
+        checkoutForm.classList.add('hidden');
+        return;
+      }
+
+      emptyBagBox.classList.add('hidden');
+      checkoutForm.classList.remove('hidden');
+
+      bagItemsContainer.innerHTML = state.bag
+        .map((item) => {
+          const pack = getPackById(item.packId);
+          if (!pack) return '';
+          const lineTotal = pack.priceETB * item.qty;
+          return `
+            <div class="rounded-xl bg-elevated border border-white/10 p-3.5 flex items-center justify-between gap-3">
+              <div class="min-w-0">
+                <p class="text-xs font-extrabold text-white truncate">${pack.title}</p>
+                <p class="text-[11px] text-mutedText mt-0.5">${pack.size} • ${formatETB(pack.priceETB)} each</p>
+                <p class="text-xs font-bold text-lime-bright mt-1">${formatETB(lineTotal)}</p>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button
+                  type="button"
+                  data-dec-id="${pack.id}"
+                  aria-label="Decrease quantity"
+                  class="bag-dec h-7 w-7 rounded-lg bg-void border border-white/15 text-xs font-bold text-white hover:border-lime cursor-pointer"
+                >−</button>
+                <span class="w-5 text-center text-xs font-extrabold">${item.qty}</span>
+                <button
+                  type="button"
+                  data-inc-id="${pack.id}"
+                  aria-label="Increase quantity"
+                  class="bag-inc h-7 w-7 rounded-lg bg-void border border-white/15 text-xs font-bold text-white hover:border-lime cursor-pointer"
+                >+</button>
+                <button
+                  type="button"
+                  data-rem-id="${pack.id}"
+                  aria-label="Remove item"
+                  class="bag-rem ml-1 rounded-lg p-1.5 text-mutedText hover:text-red-400 cursor-pointer"
+                >✕</button>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+
+      document.querySelectorAll('.bag-dec').forEach((b) =>
+        b.addEventListener('click', () => updateBagQty(b.getAttribute('data-dec-id'), -1))
+      );
+      document.querySelectorAll('.bag-inc').forEach((b) =>
+        b.addEventListener('click', () => updateBagQty(b.getAttribute('data-inc-id'), 1))
+      );
+      document.querySelectorAll('.bag-rem').forEach((b) =>
+        b.addEventListener('click', () => removeFromBag(b.getAttribute('data-rem-id')))
+      );
+
+      summarySubtotal.textContent = formatETB(subtotal);
+      summaryTotal.textContent = formatETB(total);
+      renderPaymentInstruction();
+    }
+
+    function openBagDrawer() {
+      renderBag();
+      bagDrawer.classList.remove('hidden');
+      bagDrawer.classList.add('flex');
+    }
+
+    function closeBagDrawer() {
+      bagDrawer.classList.add('hidden');
+      bagDrawer.classList.remove('flex');
+    }
+
+    // =========================================================================
+    // 8. Unlocked Downloads Vault Rendering
+    // =========================================================================
+    function renderUnlockedVault() {
+      const unlockedPacks = PACKS.filter((p) => state.unlockedPackIds.includes(p.id));
+      if (unlockedPacks.length === 0) {
+        unlockedVaultSection.classList.add('hidden');
+        return;
+      }
+
+      unlockedVaultSection.classList.remove('hidden');
+      unlockedCountLabel.textContent = `${unlockedPacks.length} Pack${unlockedPacks.length > 1 ? 's' : ''} Unlocked`;
+
+      unlockedPacksList.innerHTML = unlockedPacks
+        .map(
+          (pack) => `
+            <div class="rounded-xl bg-elevated border border-lime/30 p-4 flex items-center justify-between gap-3">
+              <div>
+                <span class="text-[10px] font-extrabold uppercase tracking-wider text-lime-bright">ZIP READY • ${pack.size}</span>
+                <h4 class="text-sm font-extrabold text-white mt-0.5">${pack.title}</h4>
+                <p class="text-[11px] text-mutedText">${pack.software.join(' • ')}</p>
+              </div>
+              <button
+                type="button"
+                data-dl-title="${pack.title}"
+                class="vault-dl-btn shrink-0 lime-btn rounded-xl px-3.5 py-2 text-xs font-black cursor-pointer"
+              >
+                ⬇ Download ZIP
+              </button>
+            </div>
+          `
+        )
+        .join('');
+
+      document.querySelectorAll('.vault-dl-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const title = btn.getAttribute('data-dl-title');
+          // Generate a small sample manifest/readme download so user gets a real file action
+          const content = `CineFlux Store Ethiopia — Download Package\nPack: ${title}\nSoftware: Premiere Pro / After Effects / CapCut / WAV\nThank you for editing with CineFlux!\n`;
+          const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `${title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-cineflux-info.txt`;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+          showToast(`Downloading package info for "${title}"`);
+        });
+      });
+    }
+
+    // =========================================================================
+    // 9. Event Listeners Initialization
+    // =========================================================================
+    searchInput.addEventListener('input', (e) => {
+      state.searchQuery = e.target.value;
+      renderCatalog();
+    });
+
+    softwareSelect.addEventListener('change', (e) => {
+      state.selectedSoftware = e.target.value;
+      renderCatalog();
+    });
+
+    function resetAllFilters() {
+      state.selectedCategory = 'All Packs';
+      state.selectedSoftware = 'ALL';
+      state.searchQuery = '';
+      searchInput.value = '';
+      softwareSelect.value = 'ALL';
+      renderCategoryTabs();
+      renderCatalog();
+    }
+
+    resetFiltersBtn.addEventListener('click', resetAllFilters);
+    emptyResetBtn.addEventListener('click', resetAllFilters);
+
+    freeStarterCtaBtn.addEventListener('click', () => {
+      addToBag('pack-free-starter');
+      openBagDrawer();
+    });
+
+    openBagBtn.addEventListener('click', openBagDrawer);
+    closeBagBtn.addEventListener('click', closeBagDrawer);
+    bagDrawer.addEventListener('click', (e) => {
+      if (e.target === bagDrawer) closeBagDrawer();
+    });
+
+    closePreviewBtn.addEventListener('click', closePreviewModal);
+    previewModal.addEventListener('click', (e) => {
+      if (e.target === previewModal) closePreviewModal();
+    });
+
+    toggleBeforeBtn.addEventListener('click', () => {
+      state.previewMode = 'before';
+      updatePreviewStage();
+    });
+
+    toggleAfterBtn.addEventListener('click', () => {
+      state.previewMode = 'after';
+      updatePreviewStage();
+    });
+
+    simPlayBtn.addEventListener('click', () => {
+      state.previewMode = 'after';
+      updatePreviewStage();
+      buildPreviewBars(true);
+      showToast('Auditioning CineFlux pack effect...');
+      setTimeout(() => {
+        buildPreviewBars(false);
+      }, 1800);
+    });
+
+    modalAddToBagBtn.addEventListener('click', () => {
+      if (state.activePreviewPackId) {
+        addToBag(state.activePreviewPackId);
+        closePreviewModal();
+      }
+    });
+
+    document.querySelectorAll('.payment-method-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.selectedPayment = btn.getAttribute('data-payment');
+        renderPaymentInstruction();
+      });
+    });
+
+    checkoutForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (state.bag.length === 0) return;
+
+      // Unlock all packs in bag
+      state.bag.forEach((item) => {
+        if (!state.unlockedPackIds.includes(item.packId)) {
+          state.unlockedPackIds.push(item.packId);
+        }
+      });
+
+      const randomRef = `CFX-${Math.floor(100000 + Math.random() * 900000)}`;
+      orderCodeBadge.textContent = `${state.selectedPayment} • ${randomRef}`;
+
+      state.bag = [];
+      renderBag();
+      renderCatalog();
+      renderUnlockedVault();
+
+      checkoutForm.classList.add('hidden');
+      emptyBagBox.classList.add('hidden');
+      orderSuccessBox.classList.remove('hidden');
+
+      showToast(`Order ${randomRef} confirmed! ZIPs unlocked.`);
+    });
+
+    scrollToVaultBtn.addEventListener('click', () => {
+      closeBagDrawer();
+      unlockedVaultSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    // Initial Boot
+    renderCategoryTabs();
+    renderCatalog();
+    renderBag();
+    renderUnlockedVault();
+    buildPreviewBars(false);
+  </script>
+</body>
+</html>
