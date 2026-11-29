@@ -1,0 +1,82 @@
+:root {
+      --bg-void: #070908;
+      --bg-surface: #0D100F;
+      --bg-elevated: #141816;
+      --accent-lime: #9EE814;
+      --accent-lime-bright: #A6F016;
+      --accent-amber: #F59E0B;
+      --text-primary: #FFFFFF;
+      --text-muted: #A0A8A3;
+    }
+
+    body {
+      background-color: var(--bg-void);
+      color: var(--text-primary);
+      font-family: 'Inter', 'Noto Sans Ethiopic', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Subtle studio grid & radial glow */
+    .studio-grid {
+      background-image:
+        radial-gradient(circle at 80% 18%, rgba(158, 232, 20, 0.14), transparent 42%),
+        radial-gradient(circle at 18% 75%, rgba(245, 158, 11, 0.08), transparent 38%),
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+    }
+
+    .lime-btn {
+      background: linear-gradient(135deg, #A6F016 0%, #86CC08 100%);
+      color: #070908;
+      box-shadow: 0 0 24px rgba(158, 232, 20, 0.28);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+    }
+
+    .lime-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 0 32px rgba(166, 240, 22, 0.45);
+      filter: brightness(1.04);
+    }
+
+    .lime-btn:active {
+      transform: translateY(0);
+    }
+
+    .card-surface {
+      background: linear-gradient(180deg, #131715 0%, #0D100F 100%);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card-surface:hover {
+      transform: translateY(-3px);
+      border-color: rgba(158, 232, 20, 0.42);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(158, 232, 20, 0.12);
+    }
+
+    @keyframes pulseBar {
+      0%, 100% { transform: scaleY(0.45); opacity: 0.65; }
+      50% { transform: scaleY(1); opacity: 1; }
+    }
+
+    .audio-bar {
+      transform-origin: bottom;
+      animation: pulseBar 0.9s ease-in-out infinite;
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #070908;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #232926;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #9EE814;
+    }
